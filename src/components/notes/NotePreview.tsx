@@ -5,8 +5,8 @@ import remarkGfm from "remark-gfm";
 import type { Note } from "../../types/note";
 
 type NotePreviewProps = {
-    note: Note | null;
-}
+	note: Note | null;
+};
 
 export const NotePreview = ({ note }: NotePreviewProps) => {
 	if (!note) {
@@ -31,7 +31,9 @@ export const NotePreview = ({ note }: NotePreviewProps) => {
 
 	return (
 		<Box p="4">
-			<ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>{note.content}</ReactMarkdown>
+			<ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>
+				{note.content}
+			</ReactMarkdown>
 		</Box>
 	);
 };

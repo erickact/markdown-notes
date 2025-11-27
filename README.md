@@ -81,10 +81,90 @@ pnpm check
 
 ## 🧪 Testing
 
-Ejecutar tests:
+### Tests Unitarios
+
+Ejecutar tests unitarios:
 ```bash
 pnpm test
 ```
+
+### Tests E2E (End-to-End)
+
+Los tests E2E utilizan Vitest en modo browser con Playwright para ejecutar pruebas directamente en un navegador real.
+
+#### Configuración inicial
+
+Antes de ejecutar los tests E2E por primera vez, instala los navegadores de Playwright:
+
+```bash
+npx playwright install --with-deps
+```
+
+#### Ejecutar tests E2E
+
+```bash
+pnpm test:e2e
+```
+
+Este comando ejecuta todos los tests E2E con cobertura de código.
+
+#### Modo debug (navegador visible)
+
+Para ejecutar los tests con el navegador visible y en modo watch:
+
+```bash
+pnpm test:e2e:debug
+```
+
+#### Modo lento (para análisis visual)
+
+Para ejecutar los tests con un delay entre acciones y poder analizar visualmente:
+
+```bash
+pnpm test:e2e:slow
+```
+
+#### Modo UI interactivo
+
+Para ejecutar los tests con la interfaz visual de Vitest:
+
+```bash
+pnpm test:e2e:ui
+```
+
+#### Cobertura de código
+
+Los tests E2E están configurados con un umbral mínimo de **80%** de cobertura para:
+- Líneas (lines)
+- Statements
+- Branches
+- Functions
+
+Los reportes de cobertura se generan en:
+- **Terminal**: Formato `text` para visualización rápida
+- **HTML/LCOV**: En `./coverage/e2e/` para integración con CI/CD
+
+#### Estructura de tests E2E
+
+```
+tests/e2e/
+├── specs/           # Casos de prueba
+│   ├── note-crud.spec.ts    # CRUD de notas
+│   └── theme-toggle.spec.ts # Cambio de tema
+├── pages/           # Page Objects
+│   ├── NotePage.ts          # Interacciones con notas
+│   └── ThemePage.ts         # Interacciones con tema
+├── fixtures/        # Datos de prueba
+│   └── notes.ts             # Notas de ejemplo
+└── setup/           # Configuración global
+    └── test-env.ts          # Bootstrap de tests
+```
+
+#### Convenciones
+
+- **Page Objects**: Encapsulan selectores y acciones para mantener los specs declarativos
+- **Fixtures**: Datos reutilizables para crear escenarios de prueba
+- **Selectores semánticos**: Usar `getByRole`, `getByLabel`, `getByPlaceholder` sobre selectores CSS
 
 ## 📁 Estructura del Proyecto
 
@@ -103,7 +183,14 @@ markdown-notes/
 │   ├── constants/           # Constantes
 │   ├── App.tsx              # Componente principal
 │   └── main.tsx             # Punto de entrada
+├── tests/
+│   └── e2e/                 # Tests End-to-End
+│       ├── specs/           # Casos de prueba
+│       ├── pages/           # Page Objects
+│       ├── fixtures/        # Datos de prueba
+│       └── setup/           # Configuración global
 ├── public/                  # Archivos estáticos
+├── vitest.e2e.config.ts     # Configuración de tests E2E
 └── package.json
 ```
 
