@@ -10,7 +10,11 @@
 		"format": "biome format --write",
 		"lint": "biome lint --write",
 		"check": "biome check --write",
-		"test": "vitest"
+		"test": "vitest",
+		"test:e2e": "vitest run --config vitest.e2e.config.ts --coverage",
+		"test:e2e:ui": "vitest --config vitest.e2e.config.ts --ui",
+		"test:e2e:debug": "vitest --config vitest.e2e.config.ts --browser.headless=false",
+		"test:e2e:slow": "SLOW_MO=500 vitest --config vitest.e2e.config.ts --browser.headless=false"
 	},
 	"dependencies": {
 		"@chakra-ui/react": "^3.29.0",
@@ -31,15 +35,20 @@
 		"@types/react": "^19.2.2",
 		"@types/react-dom": "^19.2.2",
 		"@vitejs/plugin-react-swc": "^4.2.1",
+		"@vitest/browser-playwright": "4.0.14",
+		"@vitest/coverage-v8": "4.0.14",
+		"@vitest/ui": "4.0.14",
 		"eslint": "^9.39.1",
 		"eslint-plugin-react-hooks": "^7.0.1",
 		"eslint-plugin-react-refresh": "^0.4.24",
 		"globals": "^16.5.0",
 		"lefthook": "^2.0.4",
+		"playwright": "^1.52.0",
 		"typescript": "~5.9.3",
 		"typescript-eslint": "^8.46.3",
 		"vite": "^7.2.2",
 		"vite-tsconfig-paths": "^5.1.4",
-		"vitest": "^4.0.8"
+		"vitest": "4.0.14",
+		"vitest-browser-react": "^0.1.1"
 	}
 }
