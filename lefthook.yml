@@ -10,4 +10,4 @@ pre-push:
     typecheck:
       run: npx tsc --noEmit
     test:
-      run: npx vitest run
+      run: npx vitest run --config vitest.e2e.config.ts
