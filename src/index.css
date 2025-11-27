@@ -16,6 +16,10 @@ body {
 	padding: 1rem;
 }
 
+.dark .markdown-body {
+	color: #f9fafb;
+}
+
 /* Headings */
 .markdown-body h1 {
 	font-size: 2rem;
@@ -76,11 +80,26 @@ body {
 
 /* Code blocks */
 .markdown-body pre {
-	background: #f7fafc;
+	background: #f5f5f5;
 	padding: 1rem;
 	border-radius: 6px;
 	overflow-x: auto;
 	margin: 1rem 0;
+}
+
+.markdown-body pre code {
+	color: #1a202c;
+	background: transparent;
+	padding: 0;
+}
+
+/* Dark mode code blocks */
+.dark .markdown-body pre {
+	background: #1e1e1e;
+}
+
+.dark .markdown-body pre code {
+	color: #d4d4d4;
 }
 
 .markdown-body code {
@@ -93,6 +112,13 @@ body {
 /* Inline code (inside paragraphs) */
 .markdown-body p code {
 	background: #edf2f7;
+	color: #1a202c;
+}
+
+/* Dark mode inline code */
+.dark .markdown-body p code {
+	background: #374151;
+	color: #e5e7eb;
 }
 
 /* Horizontal rule */
