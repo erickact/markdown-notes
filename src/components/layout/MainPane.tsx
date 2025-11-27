@@ -158,6 +158,8 @@ export const MainPane = () => {
 							borderColor="gray.200"
 							display="flex"
 							flexDirection="column"
+							overflow="hidden"
+							minW={0}
 						>
 							<NoteEditor note={selectedNote} onUpdateNote={handleUpdateNote} />
 						</Box>

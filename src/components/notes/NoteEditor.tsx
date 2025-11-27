@@ -30,38 +30,37 @@ export const NoteEditor = ({ note, onUpdateNote }: NoteEditorProps) => {
 				value={note.title}
 				onChange={(e) => onUpdateNote(note.id, { title: e.target.value })}
 			/>
-			<HStack mb="6">
+			<HStack mb="6" flexWrap="wrap" gap="2" w="full">
 				<Input
 					placeholder="Add tag..."
 					value={tagInput}
 					onChange={(e) => setTagInput(e.target.value)}
 					onKeyDown={handleAddTag}
 					w="200px"
+					flexShrink={0}
 				/>
-				<HStack>
-					{note.tags.map((tag) => (
-						<Tag.Root
-							key={tag}
-							size="lg"
-							px="3"
-							colorPalette="blue"
-							w="fit-content"
-							borderRadius="full"
-							variant="solid"
-						>
-							<Tag.Label>{tag}</Tag.Label>
-							<Tag.EndElement>
-								<Tag.CloseTrigger
-									onClick={() =>
-										onUpdateNote(note.id, {
-											tags: note.tags.filter((t) => t !== tag),
-										})
-									}
-								/>
-							</Tag.EndElement>
-						</Tag.Root>
-					))}
-				</HStack>
+				{note.tags.map((tag) => (
+					<Tag.Root
+						key={tag}
+						size="lg"
+						px="3"
+						colorPalette="blue"
+						w="fit-content"
+						borderRadius="full"
+						variant="solid"
+					>
+						<Tag.Label>{tag}</Tag.Label>
+						<Tag.EndElement>
+							<Tag.CloseTrigger
+								onClick={() =>
+									onUpdateNote(note.id, {
+										tags: note.tags.filter((t) => t !== tag),
+									})
+								}
+							/>
+						</Tag.EndElement>
+					</Tag.Root>
+				))}
 			</HStack>
 			<Textarea
 				h="100%"

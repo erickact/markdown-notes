@@ -22,11 +22,11 @@ export const Sidebar = ({
 	allTags,
 }: SidebarProps) => {
 	return (
-		<Box h="full" p="4">
+		<Box h="full" p="4" w="full" overflow="hidden">
 			{allTags.length > 0 && (
-				<VStack align="flex-start" mb="4">
+				<VStack align="flex-start" mb="4" w="full">
 					<Text fontWeight="bold">Filter by tags:</Text>
-					<HStack gap="2">
+					<HStack gap="2" flexWrap="wrap" w="full">
 						{allTags.map((tag) => {
 							const isSelected = selectedTags.includes(tag);
 							return (
@@ -47,7 +47,7 @@ export const Sidebar = ({
 				</VStack>
 			)}
 
-			<VStack align="flex-start">
+			<VStack align="flex-start" w="full">
 				<Text fontWeight="bold">{notes.length} notes:</Text>
 				{notes.map((note) => (
 					<Tag.Root
@@ -86,7 +86,7 @@ export const Sidebar = ({
 									})}
 								</Text>
 								{note.tags.length > 0 && (
-									<HStack>
+									<HStack flexWrap="wrap" gap="1" w="full">
 										{note.tags.map((tag) => (
 											<Tag.Root
 												key={tag}
