@@ -30,7 +30,7 @@ export const NotePreview = ({ note }: NotePreviewProps) => {
 	}
 
 	return (
-		<Box p="4">
+		<Box p="4" className="markdown-body">
 			<ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>
 				{note.content}
 			</ReactMarkdown>
